@@ -1,7 +1,8 @@
-from ninja import Schema, ModelSchema
-from .models import Customer
 from typing import Optional
 
+from ninja import ModelSchema, Schema
+
+from .models import Customer
 
 
 class ErrorSchema(Schema):
@@ -11,7 +12,7 @@ class ErrorSchema(Schema):
 class CustomerSchema(ModelSchema):
     class Config:
         model = Customer
-        model_fields = ['id', 'name', 'email', 'phone', 'status', 'address']
+        model_fields = ["id", "name", "email", "phone", "status", "address"]
         from_attributes = True
 
 

@@ -1,19 +1,23 @@
-from ninja_extra import api_controller, http_post, http_get, http_put, http_delete
+import logging
+from typing import List
+
+from django.db.models import Q
+from ninja_extra import api_controller, http_delete, http_get, http_post, http_put
+from ninja_extra.permissions import IsAuthenticated
 from ninja_jwt.authentication import JWTAuth
+
 from utils.permissions import IsAdminManagerSales
+
 from .models import Customer
 from .schemas import (
-    CustomerSchema,
     CreateCustomerSchema,
+    CustomerSchema,
     ErrorSchema,
     UpdateCustomerSchema,
 )
-from typing import List
-from ninja_extra.permissions import IsAuthenticated
-from django.db.models import Q
-import logging
 
 logger = logging.getLogger("__name__")
+
 
 @api_controller("/customers", auth=JWTAuth())
 class CustomerController:
@@ -42,7 +46,10 @@ class CustomerController:
         auth=JWTAuth(),
     )
     def get_customers(self, request):
-        return Customer.objects.filter(Q(status=Customer.StatusEnum.ACTIVE) | Q(status=Customer.StatusEnum.POTENTIAL))
+        return Customer.objects.filter(
+            Q(status=Customer.StatusEnum.ACTIVE)
+            | Q(status=Customer.StatusEnum.POTENTIAL)
+        )
 
     @http_put(
         "/{customer_id}/",
