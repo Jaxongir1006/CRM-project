@@ -1,12 +1,17 @@
-from ninja_extra import api_controller, http_get, http_post, http_put, http_delete
-from ninja_extra.permissions import IsAuthenticated
-from utils.permissions import IsAdminManagerSales
-from .models import Reminder
-from .schemas import ReminderSchema, CreateReminderSchema, ErrorSchema, UpdateReminderSchema
-from ninja_jwt.authentication import JWTAuth
-from customers.models import Customer
-from typing import List
 import logging
+from typing import List
+
+from ninja_extra import (api_controller, http_delete, http_get, http_post,
+                         http_put)
+from ninja_extra.permissions import IsAuthenticated
+from ninja_jwt.authentication import JWTAuth
+
+from customers.models import Customer
+from utils.permissions import IsAdminManagerSales
+
+from .models import Reminder
+from .schemas import (CreateReminderSchema, ErrorSchema, ReminderSchema,
+                      UpdateReminderSchema)
 
 logger = logging.getLogger('__name__')
 
@@ -69,4 +74,3 @@ class ReminderController:
         
         reminder.delete()
         return 200, {'message':'The reminder has been deleted successfully'}
-    
